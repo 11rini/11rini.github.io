@@ -1,0 +1,472 @@
+body {
+    margin: 0; 
+    height:100%;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    background-color: #111827; 
+    color: white; 
+}
+.top-nav {
+    background-color: #0000002d; 
+    padding: 10px; 
+    padding-bottom: 12px;
+    padding-top: -6px; /* User's change */
+    top: 0; 
+    width: 100%; 
+    box-sizing: border-box; 
+    z-index: 1000; 
+    box-shadow: 0 10px 10px rgba(0,0,0,0.2); 
+    display: flex;
+}
+.nav-container {
+    display: flex; 
+    justify-content: center;
+    align-items: center; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    gap: 5px;
+    flex-wrap: nowrap;
+}
+.nav-logo {
+    display: flex;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+}
+.love-icon {
+    width: 40px; 
+    height: auto; 
+    max-width: 100%;
+}
+.dsc-logo {
+    display: flex;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+}
+.dsc-icon {
+    width:25px;
+    height:auto;
+    padding-right: 4px;
+    transition: transform 0.1s ease-in-out;
+}
+.dsc-icon:hover {
+    transform: scale(1.1);
+}
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.nav-item {
+    color: white;
+    text-decoration: none; 
+    padding: 10px 15px; 
+    transition: background-color 0.2s ease, color 0.2s ease; 
+    border-radius: 5px; 
+}
+.nav-item:hover {
+    background-color: #ffffff1f; 
+    color: #eee;
+    box-shadow: 0 0px 15px #ffffff1f;
+}
+.nav-item.selected { 
+    background-color: #88888856; 
+    color: white;
+    box-shadow: 0 0px 10px #ffffff1f
+}
+
+.welcome-text {
+    text-align: center; /* Centers the text inside */
+    max-width: 700px;    /* Limits the width of the text block */
+    margin: 60px auto;   /* Centers the block itself horizontally and adds top/bottom margin */
+    padding: 0 20px;     /* Adds some padding on the sides so text isn't right against screen edges on small screens */
+}
+
+.welcome-text h1 {
+    font-size: 3.5em; /* Large font size for the main heading */
+    font-weight: 700; /* Bolder weight */
+    margin-bottom: 20px; /* Space between the heading and the paragraph */
+    color: white; /* Ensure color is white */
+}
+
+.welcome-text p {
+    font-size: 1.2em; /* Smaller font size for the descriptive text */
+    line-height: 1.6; /* Improves readability */
+    color: #ccc; /* Slightly lighter color for secondary text */
+    margin-bottom: 0; /* Remove default paragraph bottom margin if desired */
+}
+.site-footer {
+    font-size: 0.8em;
+    opacity: 0.5;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+/* item shop stuff AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA */
+.shop-page-container {
+    padding: 30px 20px 80px; /* Add bottom padding to match `pb-20` */
+    max-width: 1200px; /* Adjust max width of the content area */
+    margin: 0 auto;
+    box-sizing: border-box;
+    display: flex; /* Flex container for the header/content */
+    flex-direction: column; /* Stack children vertically */
+}
+
+/* Shop Categories and Grids */
+.shop-categories {
+    width: 100%;
+    display: flex;
+    flex-direction: column; /* Default: Stack categories vertically for mobile/tablet */
+    gap: 20px; /* Space between featured and daily sections */
+    margin-top: 16px; /* mt-4 */
+}
+
+.shop-category {
+    background-color: rgba(255, 255, 255, 0.015); /* bg-[rgba(255,255,255,0.015)] */
+    border-radius: 8px; /* rounded */
+    position: relative; /* For absolute positioning of header */
+    overflow: hidden; /* Crucial for rounded corners and containing image transforms */
+    display: flex;
+    flex-direction: column; /* Stack title and grid */
+    /* height removed, content will define height now */
+}
+
+.shop-category-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px; /* py-1 px-2 */
+    text-transform: uppercase;
+    font-size: 1.25em; /* text-xs */
+    font-weight: bold;
+    color: #a0aec0; /* text-gray-400 */
+    background-color: rgba(255, 255, 255, 0.05); /* bg-white/5 */
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 10; /* Ensure it's above other content */
+}
+
+.shop-category-header span.time {
+    color: #718096; /* text-gray-500 */
+    padding-right: 24px
+}
+
+.shop-items-grid {
+    padding-top: 40px; /* Space for the absolute header, must be at least header height */
+    padding: 50px 10px 10px; /* More padding to push items in */
+    gap: 12px; /* Space between grid items */
+    height: auto; /* Let the content determine the height */
+    display: grid;
+    width: 100%;
+    box-sizing: border-box; /* Ensure padding is included in width */
+}
+
+/* --- Featured Category Specifics --- */
+.shop-category.featured .shop-items-grid {
+    grid-template-columns: repeat(2, 1fr); /* Two columns for Featured items by default */
+}
+
+.shop-category.featured .shop-item-card {
+    background: none; /* No card background, the category background covers */
+    border-radius: 0; /* No individual card rounding for featured */
+    box-shadow: none;
+    padding: 0;
+    width: 100%;
+    height: auto;
+    flex-direction: row; /* Flex row for horizontal item cards (if needed, otherwise vertical) */
+    aspect-ratio: 3 / 4; /* FEATURED ITEMS: TALLER (3:4) everywhere */
+}
+
+/* --- Daily Category Specifics --- */
+.shop-category.daily .shop-items-grid {
+    grid-template-columns: repeat(3, 1fr); /* DAILY ITEMS: Always 3 columns */
+}
+.shop-category.daily .shop-item-card {
+    background: none; /* No card background */
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    flex-direction: column; /* Daily items are typically stacked vertically */
+    aspect-ratio: 1 / 1; /* DAILY ITEMS: SQUARE ASPECT RATIO */
+}
+
+
+/* --- Shop Item Card (Common Styles for Featured & Daily) --- */
+.shop-item-card {
+    position: relative;
+    overflow: hidden; /* For hover effects and image containment */
+    cursor: pointer;
+    transition: all 0.2s ease; /* For hover transitions */
+    transform: scaleX(1); /* -scale-x-100: Flips content horizontally (currently not flipped) */
+    display: flex; /* For aligning name/price at bottom */
+    align-items: flex-end; /* Align to bottom */
+    width: 100%; /* Take full width of grid cell */
+    height: 100%; /* Take full height of grid cell */
+}
+
+.shop-item-card .item-image {
+    position: relative;
+    bottom: 0; /* bottom-[10px] */
+    transform: none;
+    object-fit: contain; /* object-cover - Keeps the entire image visible within its bounds */
+    width: 100%; /* Ensure image fills the width */
+    height: 100%; /* Ensure image fills the height */
+    transition: transform 0.3s ease; /* For group-hover:scale-[120%] */
+    z-index: 4; /* Below overlay, above info */
+}
+
+.shop-category.featured .item-image {
+    width:120%;
+    height:auto;
+    padding-right: 150px
+}
+
+
+/* --- Info Overlay at Bottom --- */
+.shop-item-info-overlay {
+    position: absolute;
+    /* *** MODIFIED: Lifted higher from the bottom edge of the card *** */
+    bottom: 0px; 
+    left: 0;
+    width: 100%;
+    /* *** MODIFIED: Adjusted height for name/price closer and to prevent vertical cutoff *** */
+    height: 80px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers horizontally */
+    /* *** MODIFIED: Changed to space-between to push name to top, price to bottom *** */
+    justify-content: space-between; 
+    background-color: rgba(26, 32, 44, 0.7);
+    backdrop-filter: blur(8px);
+    z-index: 10; 
+    box-sizing: border-box;
+    /* *** MODIFIED: Adjusted padding to control spacing and prevent text cutoff *** */
+    padding: 8px 10px; /* Top/bottom padding for content within overlay */
+    /* Removed 'gap' as space-between with padding is more precise for this layout */
+}
+
+.shop-category.daily .shop-item-info-overlay {
+    /* *** MODIFIED: Adjusted height and padding for daily items for closer spacing and no cutoff *** */
+    height: 55px;
+    justify-content: space-between; /* Consistent with featured */
+    padding: 6px 10px; /* Adjusted padding for daily */
+    /* Removed 'gap' */
+}
+
+.shop-item-name {
+    margin: 0; 
+    padding: 0; 
+    line-height: 1; 
+    color: #e2e8f0; 
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 1.4em;
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+    max-width: 90%;
+}
+
+.shop-category.daily .shop-item-name {
+    font-size: 1.3em;
+    line-height: 1;
+    margin: 0;
+    padding: 0;
+}
+
+.shop-item-price-overlay {
+    margin: 0; 
+    padding: 0;
+    color: #cbd5e0; 
+    font-weight: bold;
+    font-size: 1.5em;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-right: -5px;
+}
+
+.shop-category.daily .shop-item-price-overlay {
+    font-size: 1em;
+    margin: 0;
+    padding: 0;
+    gap: 5px;
+}
+
+.shop-item-price-overlay img {
+    width: 20px; /* User's change */
+    height: auto;
+}
+
+.shop-category.daily .shop-item-price-overlay img {
+    width: 16px; /* User's change */
+}
+
+
+/* --- Hover Gradients --- */
+.shop-item-card .gradient-base {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+    transition: opacity 0.3s ease; /* transition-opacity */
+    background: linear-gradient(to top, rgba(107, 114, 128, 0.5), rgba(107, 114, 128, 0.2), transparent); /* from-gray-800/50 via-gray-800/20 to-transparent */
+    z-index: 2; /* Below hover gradient, above image */
+}
+
+.shop-item-card:hover .gradient-base {
+    opacity: 0; /* group-hover:0 */
+}
+
+.shop-item-card .gradient-hover {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0; /* Starts hidden */
+    transition: opacity 0.3s ease;
+    z-index: 3; /* Above base gradient */
+    /* This will be dynamic based on rarity */
+    background: linear-gradient(to top, rgba(147, 51, 234, 0.75), rgba(167, 139, 250, 0.2), transparent); /* Example: purple/indigo for Epic */
+}
+
+.shop-item-card:hover .gradient-hover {
+    opacity: 1; /* group-hover:opacity-100 */
+}
+
+/* Rarity-specific gradients for .gradient-hover (you'll set this in JS) */
+.shop-item-card.rarity-epic .gradient-hover {
+    background: linear-gradient(to top, rgba(147, 51, 234, 0.75), rgba(167, 139, 250, 0.2), transparent); /* Purple/Indigo */
+}
+.shop-item-card.rarity-legendary .gradient-hover {
+    background: linear-gradient(to top, rgba(255, 165, 0, 0.75), rgba(255, 192, 72, 0.2), transparent); /* Orange/Gold */
+}
+.shop-item-card.rarity-rare .gradient-hover {
+    background: linear-gradient(to top, rgba(0, 123, 255, 0.75), rgba(66, 135, 245, 0.2), transparent); /* Blue */
+}
+.shop-item-card.rarity-uncommon .gradient-hover {
+    background: linear-gradient(to top, rgba(40, 167, 69, 0.75), rgba(92, 201, 122, 0.2), transparent); /* Green */
+}
+.shop-item-card.rarity-common .gradient-hover {
+    background: linear-gradient(to top, rgba(128, 128, 128, 0.75), rgba(170, 170, 170, 0.2), transparent); /* Gray */
+}
+/* You can add more rarities as needed */
+
+
+/* --- Image Hover Effect --- */
+.shop-item-card:hover .item-image {
+    transform: scale(1.1); /* User's preferred scale */
+}
+
+/* Note and Unique ID Footer */
+.shop-note-footer {
+    width: 100%;
+    margin-top: 24px; /* mt-6 */
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.25); /* bg-black/25 */
+    border-radius: 6px; /* rounded-md */
+    padding: 8px; /* py-2 px-2 */
+}
+
+.shop-note-footer p {
+    color: #718096; /* text-gray-500 */
+    font-size: 0.875em; /* text-sm */
+}
+
+.shop-note-footer p span {
+    font-weight: bold; /* font-bold */
+    color: #a0aec0; /* text-gray-400 */
+}
+
+.shop-unique-id-footer {
+    width: 100%;
+    margin-top: 8px; /* mt-2 */
+    text-align: center;
+}
+
+.shop-unique-id-footer p {
+    font-size: 0.625em;
+    color: #4a5568;
+}
+.loading-message, .error-message {
+    text-align: center;
+    font-size: 1.5em;
+    margin-top: 50px;
+    color: #bbb;
+}
+
+/* Responsive adjustments for shop grids */
+
+/* Featured items: single column on smaller screens */
+@media (max-width: 768px) {
+    .shop-category.featured .shop-items-grid {
+        grid-template-columns: 1fr; /* Single column for featured on smaller screens */
+    }
+}
+
+/* Daily items: 2 columns on very small screens */
+@media (max-width: 600px) {
+    .shop-category.daily .shop-items-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns for daily on very small screens */
+    }
+}
+
+/* *** NEW: Landscape layout for shop categories (Featured Left, Daily Right) *** */
+@media (min-width: 1024px) {
+    .shop-categories {
+        display: flex;
+        flex-direction: row; /* Arrange featured and daily side-by-side */
+        gap: 15px; /* 15px gap between them */
+        align-items: flex-start; /* Aligns categories to the top if one is taller */
+    }
+
+    .shop-category.featured {
+        flex: 2; /* Allocate 2 parts of width for featured (e.g., 40%) */
+        min-width: 0; /* Allows shrinking below content size */
+    }
+
+    .shop-category.daily {
+        flex: 3; /* Allocate 3 parts of width for daily (e.g., 60%) */
+        min-width: 0; /* Allows shrinking below content size */
+    }
+
+    /* No changes needed for .shop-items-grid within featured/daily,
+       as 'repeat(X, 1fr)' will make them adapt to their new parent width. */
+}
+
+/* General smaller screen adjustments for text */
+@media (max-width: 480px) {
+    .shop-category-header {
+        font-size: 1em;
+        padding: 6px 8px;
+    }
+    /* *** MODIFIED: Overlay height and padding adjusted for mobile to prevent cutoff with larger fonts *** */
+    .shop-item-info-overlay {
+        height: 70px; /* Adjusted height for mobile */
+        padding: 6px 10px;
+    }
+    /* *** MODIFIED: Font sizes adjusted for mobile to be bigger *** */
+    .shop-item-name, .shop-item-price-overlay {
+        font-size: 2em; /* Made bigger for mobile */
+    }
+    .shop-category.featured .shop-item-card {
+        transform: scale(0.4)
+    }
+    .shop-category.daily .shop-item-info-overlay {
+        /* *** MODIFIED: Overlay height and padding adjusted for daily mobile to prevent cutoff with larger fonts *** */
+        height: 50px; /* Adjusted height for daily mobile */
+        padding: 5px 10px;
+    }
+    /* *** MODIFIED: Font sizes adjusted for daily mobile to be bigger *** */
+    .shop-category.daily .shop-item-name, .shop-category.daily .shop-item-price-overlay {
+        font-size: 1.4em; /* Made bigger for daily mobile */
+    }
+}
