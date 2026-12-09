@@ -102,7 +102,9 @@
     plugins: [
       function (hook) {
         hook.mounted(addThemeToggle);
+        hook.ready(addThemeToggle);
         hook.doneEach(function () {
+          addThemeToggle();
           wrapTables();
           renderMermaid();
         });
